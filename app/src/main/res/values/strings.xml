@@ -3,4 +3,9 @@
     <string name="app_name">Rules Browser</string>
     <string name="rules_title">My Rules</string>
     <string name="url_hint">Search or enter address</string>
+
+    <string name="action_back">Back</string>
+    <string name="action_forward">Forward</string>
+    <string name="action_reload">Reload page</string>
+    <string name="action_home">Home page</string>
 </resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Three rule sliders on a shield, kept inside the 66dp adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,26 L77,34 L77,53 C77,67 67.5,77 54,82 C40.5,77 31,67 31,53 L31,34 Z" />
+    <path
+        android:pathData="M42,45 L66,45 M42,55 L66,55 M46,65 L62,65"
+        android:strokeWidth="4"
+        android:strokeColor="@color/brand"
+        android:strokeLineCap="round" />
+</vector>
