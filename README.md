@@ -1,28 +1,54 @@
 # Rules Browser
 
-A small Android browser (Kotlin, system WebView) where privacy behaviour is controlled by your own rules.
+A small Android browser where your own rules control privacy. Written in Kotlin on top of the system WebView.
 
-## Open and run
-1. Open the `RulesBrowser` folder in Android Studio (Koala or newer). Let Gradle sync.
-2. Run on a device or emulator (Android 8.0 / API 26+).
-3. Tap the gear icon to open **My Rules**.
+## Features
 
-## Rules included
-- JavaScript on/off, pop-up blocking, location blocking (camera/mic always denied)
-- Block all cookies, block third-party cookies, disable cache
-- Wipe cookies, storage, cache and history when the app closes, plus a "clear now" button
-- Force HTTPS, block mixed content
-- Block third-party requests (approximate, based on the last two domain labels)
-- Your own domain blocklist (subdomains included)
-- Send Do Not Track and Global Privacy Control signals
-- Custom user agent, home page and search engine
+| Area | Rules |
+| --- | --- |
+| Scripting and content | JavaScript on or off, pop-up blocking, location blocking. Camera and microphone are always denied |
+| Cookies and storage | Block all or only third-party cookies, disable the cache, wipe everything on exit, clear now |
+| Network | Force HTTPS, block third-party requests, your own domain blocklist, Do Not Track and Global Privacy Control, custom user agent |
+| Browsing | Home page and search engine |
 
-## Adding your own rule
-1. Add a preference to `app/src/main/res/xml/rules.xml`.
+Mixed content is always blocked. Blocking a domain also blocks its subdomains.
+
+## Build and run
+
+1. Open this folder in Android Studio (Koala or newer) and let Gradle sync.
+2. Run the app on a device or emulator with Android 8.0 (API 26) or newer.
+3. Tap the rules button next to the address bar to open **My Rules**.
+
+GitHub Actions also builds a debug APK on every push. Open the latest run under **Actions** and download `rules-browser-apk`.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `MainActivity.kt` | Browser screen, navigation and rule enforcement |
+| `Rules.kt` | Reads the saved rules |
+| `SettingsActivity.kt` | The My Rules screen |
+| `app/src/main/res/xml/rules.xml` | List of all rules |
+
+The Kotlin files are in `app/src/main/java/com/sadit/rulesbrowser/`.
+
+## Add your own rule
+
+1. Add a preference to `rules.xml`.
 2. Expose it in `Rules.kt`.
-3. Enforce it in `MainActivity.kt` (`applyRules()`, `navigate()` or `shouldInterceptRequest()`).
+3. Enforce it in `MainActivity.kt`, in `applyRules()`, `navigate()` or `shouldInterceptRequest()`.
 
-## Limits
-- Built on Android WebView, so it uses the system Chromium engine. There are no extensions or tabs yet.
-- Rules apply inside the app only. It can be set as the default browser for http/https links.
-- Third-party blocking and the blocklist apply to requests the WebView reports; POST main-frame navigations bypass `shouldOverrideUrlLoading` (an Android limitation).
+## Limitations
+
+- The app uses the system Chromium engine through WebView. There are no tabs or extensions yet.
+- Rules apply inside this app only. It can be set as the default browser for http and https links.
+- Third-party blocking compares the last parts of the domain name, so it is approximate.
+- Third-party blocking and the blocklist only cover requests that WebView reports. Page loads sent with POST bypass `shouldOverrideUrlLoading`, which is an Android limitation.
+
+## Changes
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed and why.
+
+## License
+
+[MIT](LICENSE)

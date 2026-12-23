@@ -7,28 +7,35 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="6dp">
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="6dp">
 
         <EditText
             android:id="@+id/urlBar"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="44dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_url_bar"
             android:hint="@string/url_hint"
             android:imeOptions="actionGo"
             android:importantForAutofill="no"
             android:inputType="textUri"
             android:maxLines="1"
-            android:selectAllOnFocus="true" />
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:selectAllOnFocus="true"
+            android:textSize="16sp" />
 
-        <Button
+        <ImageButton
             android:id="@+id/btnSettings"
-            style="?android:attr/buttonBarButtonStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minWidth="48dp"
-            android:text="⚙" />
+            style="@style/ToolbarButton"
+            android:layout_width="48dp"
+            android:contentDescription="@string/rules_title"
+            android:src="@drawable/ic_rules" />
     </LinearLayout>
 
     <ProgressBar
@@ -50,36 +57,36 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <Button
+        <ImageButton
             android:id="@+id/btnBack"
-            style="?android:attr/buttonBarButtonStyle"
+            style="@style/ToolbarButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="◀" />
+            android:contentDescription="@string/action_back"
+            android:src="@drawable/ic_back" />
 
-        <Button
+        <ImageButton
             android:id="@+id/btnForward"
-            style="?android:attr/buttonBarButtonStyle"
+            style="@style/ToolbarButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="▶" />
+            android:contentDescription="@string/action_forward"
+            android:src="@drawable/ic_forward" />
 
-        <Button
+        <ImageButton
             android:id="@+id/btnReload"
-            style="?android:attr/buttonBarButtonStyle"
+            style="@style/ToolbarButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="⟳" />
+            android:contentDescription="@string/action_reload"
+            android:src="@drawable/ic_reload" />
 
-        <Button
+        <ImageButton
             android:id="@+id/btnHome"
-            style="?android:attr/buttonBarButtonStyle"
+            style="@style/ToolbarButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="⌂" />
+            android:contentDescription="@string/action_home"
+            android:src="@drawable/ic_home" />
     </LinearLayout>
 </LinearLayout>

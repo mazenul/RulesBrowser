@@ -19,8 +19,8 @@ import android.webkit.WebSettings
 import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.ProgressBar
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
@@ -62,11 +62,11 @@ class MainActivity : AppCompatActivity() {
             } else false
         }
 
-        findViewById<Button>(R.id.btnBack).setOnClickListener { if (web.canGoBack()) web.goBack() }
-        findViewById<Button>(R.id.btnForward).setOnClickListener { if (web.canGoForward()) web.goForward() }
-        findViewById<Button>(R.id.btnReload).setOnClickListener { web.reload() }
-        findViewById<Button>(R.id.btnHome).setOnClickListener { load(rules.homepage) }
-        findViewById<Button>(R.id.btnSettings).setOnClickListener {
+        findViewById<ImageButton>(R.id.btnBack).setOnClickListener { if (web.canGoBack()) web.goBack() }
+        findViewById<ImageButton>(R.id.btnForward).setOnClickListener { if (web.canGoForward()) web.goForward() }
+        findViewById<ImageButton>(R.id.btnReload).setOnClickListener { web.reload() }
+        findViewById<ImageButton>(R.id.btnHome).setOnClickListener { load(rules.homepage) }
+        findViewById<ImageButton>(R.id.btnSettings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
 
@@ -205,7 +205,7 @@ class MainActivity : AppCompatActivity() {
             progress.visibility = View.VISIBLE
             if (rules.sendGpc && rules.javascript) {
                 view.evaluateJavascript(
-                    "try{Object.defineProperty(navigator,'globalPrivacyController',{value:true});" +
+                    "try{Object.defineProperty(navigator,'globalPrivacyControl',{value:true});" +
                         "Object.defineProperty(navigator,'doNotTrack',{value:'1'});}catch(e){}",
                     null
                 )
