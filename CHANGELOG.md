@@ -22,10 +22,6 @@ The app has its own icon and a clearer toolbar, including in dark mode.
 
 - The Global Privacy Control signal used the misspelled name `globalPrivacyController` in the page script
 
-### Still open
-
-- This update has not been built yet. Check that the GitHub Actions build passes
-
 ---
 
 ## How to use this file
